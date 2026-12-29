@@ -130,15 +130,15 @@ export const projects: Project[] = [
   {
     id: "gateway",
     title: "GATEWAY",
-    category: "Crypto Payment Gateway",
+    category: "Crypto Payment Gateway · Mobile App",
     year: "2026",
-    role: "Mobile & Web Developer",
+    role: "Mobile Developer",
     description:
-      "A cross-platform mobile app and web experience for a crypto payment gateway, with streamlined payment flows and real-time transaction status.",
+      "A cross-platform React Native mobile app for a crypto payment gateway, with streamlined payment flows and real-time transaction status.",
     details:
-      "Developed the React Native app with modern UI/UX and integrated APIs for live transaction status, alongside the React.js and Tailwind CSS web experience, so customers always know where a payment stands.",
+      "Developed the cross-platform mobile app in React Native with modern UI/UX and integrated APIs for live transaction status, so customers always know where a payment stands.",
     highlights: ["Cross-platform React Native app", "Real-time transaction status", "Streamlined payment flows"],
-    stack: ["React Native", "React.js", "Tailwind CSS", "REST APIs"],
+    stack: ["React Native", "REST APIs", "Real-time status"],
     image: "/images/projects/gateway.svg",
     imageAlt: "Orange energy vortex with a confirmed-transaction tag",
   },
