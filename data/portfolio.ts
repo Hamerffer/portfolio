@@ -47,11 +47,12 @@ export const profile = {
   timezone: "Asia/Kolkata",
   coordinates: "29.21° N, 78.96° E",
   email: "sharmajp422@gmail.com",
-  heroImage: "/images/avatar-hero.svg",
+  heroImage: "/images/avatar-hero.svg", // animated (desktop)
+  heroImageStatic: "/images/avatar-hero-static.png", // same art, no animation (touch devices)
   heroAlt: "Illustrated anime-style portrait of a developer wearing headphones",
   avatarSmall: "/images/avatar.svg",
   resume: "/jai_resume.pdf",
-  avatar: "/images/profile.svg",
+  avatar: "/images/profile.jpg",
   avatarAlt: "Illustrated anime-style portrait of a developer on an orange background",
   siteTitle: "Jaiprakash Sharma — Full-Stack & Mobile Developer",
   siteDescription:
@@ -109,7 +110,7 @@ export const projects: Project[] = [
       "Each PHP product was rebuilt end to end: a typed Hono + oRPC backend, JWT-based authentication with protected routes, and a React.js frontend that fetches through React Query. Caching, code splitting and tighter API design cut page-load times and made the codebases far easier to change.",
     highlights: ["5+ legacy PHP apps migrated", "Type-safe APIs with Hono and oRPC", "JWT auth, caching and code splitting"],
     stack: ["React.js", "Node.js", "TypeScript", "Hono", "oRPC", "JWT", "React Query"],
-    image: "/images/projects/legacy.svg",
+    image: "/images/projects/legacy.jpg",
     imageAlt: "Isometric city with a glowing chart showing a PHP to React migration",
   },
   {
@@ -124,7 +125,7 @@ export const projects: Project[] = [
       "Built the mobile app with guided wallet creation and recovery flows, multi-chain asset management and clear transaction confirmation prompts. Wallet data is encrypted in local storage using Expo, so private keys never leave the device.",
     highlights: ["Multi-chain assets: store, send, receive, swap", "Wallet creation and recovery flows", "Encrypted local storage — keys stay on device"],
     stack: ["React Native", "Expo", "Expo Router", "TypeScript"],
-    image: "/images/projects/wallet.svg",
+    image: "/images/projects/wallet.jpg",
     imageAlt: "Crate on a glowing pedestal with lock, coin and swap icons orbiting it",
   },
   {
@@ -139,7 +140,7 @@ export const projects: Project[] = [
       "Developed the cross-platform mobile app in React Native with modern UI/UX and integrated APIs for live transaction status, so customers always know where a payment stands.",
     highlights: ["Cross-platform React Native app", "Real-time transaction status", "Streamlined payment flows"],
     stack: ["React Native", "REST APIs", "Real-time status"],
-    image: "/images/projects/gateway.svg",
+    image: "/images/projects/gateway.jpg",
     imageAlt: "Orange energy vortex with a confirmed-transaction tag",
   },
 ];
@@ -189,7 +190,7 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const contact = {
-  heading: ["Have a project", "in mind?"],
-  text: "Let's create something extraordinary together.",
-  cta: "START A CONVERSATION",
+  heading: ["Open to work.", "Let\u2019s connect."],
+  text: "I\u2019m looking for my next role. If you\u2019re hiring or have something to build, drop me a line and let\u2019s talk.",
+  cta: "LET\u2019S CONNECT",
 };

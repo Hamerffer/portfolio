@@ -1,16 +1,17 @@
 "use client";
 import { useRef } from "react";
-import { gsap, MOTION_OK, ScrollTrigger, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, useAfterPaint } from "@/lib/gsap";
 
 /** Two opposing rows of giant tech words. Speed and skew follow scroll velocity, then ease back to a slow drift. */
 export default function TechMarquee({ words }: { words: string[] }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const rows = gsap.utils.toArray<HTMLElement>(".mq-track", root.current);
       const tweens = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, ease: "none", duration: 38, repeat: -1 }));
+      if (matchMedia("(pointer: coarse)").matches) return () => tweens.forEach((t) => t.kill()); // no scroll-velocity effects on phones
       const st = ScrollTrigger.create({
         trigger: root.current, start: "top bottom", end: "bottom top",
         onUpdate: (self) => {

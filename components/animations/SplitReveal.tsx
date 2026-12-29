@@ -1,6 +1,6 @@
 "use client";
 import { createElement, useRef, type ElementType } from "react";
-import { gsap, MOTION_OK, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, useAfterPaint } from "@/lib/gsap";
 
 interface Props {
   text: string;
@@ -20,7 +20,7 @@ interface Props {
 export default function SplitReveal({ text, as = "span", className, trigger = "scroll", by = "word", stagger = 0.06, delay = 0 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const root = ref.current;
     if (!root || trigger === "manual") return;
     const mm = gsap.matchMedia();

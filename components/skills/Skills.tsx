@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { profile, skillGroups } from "@/data/portfolio";
-import { gsap, MOTION_OK, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, useAfterPaint } from "@/lib/gsap";
 import SplitReveal from "@/components/animations/SplitReveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Chip from "@/components/ui/Chip";
@@ -22,7 +22,7 @@ export default function Skills() {
   const near = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{ g: string; skill?: string } | null>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(`${MOTION_OK} and (min-width: 768px)`, () => {
       const q = gsap.utils.selector(root);

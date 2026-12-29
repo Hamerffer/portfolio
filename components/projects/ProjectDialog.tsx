@@ -42,9 +42,9 @@ export default function ProjectDialog({ project, onClose }: { project: Project |
       onCancel={(e) => { e.preventDefault(); requestClose(); }}
       onClose={() => { lockScroll(false); closing.current = false; onClose(); }}
       onClick={(e) => { if (e.target === dlg.current) requestClose(); }}
-      className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-fg backdrop:bg-black/80"
     >
-      <div ref={panel} className="absolute inset-y-0 right-0 w-full max-w-[36rem] overflow-y-auto overscroll-contain border-l border-white/10 bg-char/95 backdrop-blur-xl" data-lenis-prevent>
+      <div ref={panel} className="absolute inset-y-0 right-0 w-full max-w-[36rem] overflow-y-auto overscroll-contain border-l border-white/10 bg-char" data-lenis-prevent>
         {project && (
           <div className="p-6 pb-16 md:p-10">
             <div data-d className="flex items-center justify-between">

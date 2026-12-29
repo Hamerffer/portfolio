@@ -1,11 +1,11 @@
 "use client";
 import { useRef } from "react";
-import { gsap, MOTION_OK, ScrollTrigger, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, useAfterPaint } from "@/lib/gsap";
 
 /** Thin orange read-progress bar pinned to the top edge. Written straight to the DOM — no re-renders. */
 export default function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const st = ScrollTrigger.create({

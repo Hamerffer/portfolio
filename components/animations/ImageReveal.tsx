@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import { gsap, MOTION_OK, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, useAfterPaint } from "@/lib/gsap";
 
 interface Props { src: string; alt: string; sizes: string; className?: string; parallax?: number; priority?: boolean }
 
@@ -10,7 +10,7 @@ export default function ImageReveal({ src, alt, sizes, className = "", parallax 
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLDivElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       gsap.fromTo(box.current, { clipPath: "inset(100% 0% 0% 0%)" }, {
@@ -21,6 +21,7 @@ export default function ImageReveal({ src, alt, sizes, className = "", parallax 
         scale: 1.12, duration: 2, ease: "expo.out",
         scrollTrigger: { trigger: box.current, start: "top 85%", once: true },
       });
+      if (matchMedia("(pointer: coarse)").matches) return; // skip scrubbed parallax on phones
       gsap.fromTo(img.current, { yPercent: -parallax }, {
         yPercent: parallax, ease: "none",
         scrollTrigger: { trigger: box.current, start: "top bottom", end: "bottom top", scrub: true },

@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { about, profile } from "@/data/portfolio";
-import { gsap, MOTION_OK, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, useAfterPaint } from "@/lib/gsap";
 import SplitReveal from "@/components/animations/SplitReveal";
 import ImageReveal from "@/components/animations/ImageReveal";
 import CountUp from "@/components/animations/CountUp";
@@ -10,7 +10,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 export default function About() {
   const root = useRef<HTMLElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const q = gsap.utils.selector(root);

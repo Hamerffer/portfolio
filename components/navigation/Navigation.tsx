@@ -88,7 +88,7 @@ export default function Navigation() {
         </button>
       </header>
 
-      <div id="mobile-menu" ref={menuRef} hidden={!open} className="fixed inset-0 z-[115] flex flex-col justify-between bg-ink/95 p-[var(--pad)] pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-28 backdrop-blur-xl md:hidden">
+      <div id="mobile-menu" ref={menuRef} hidden={!open} className="fixed inset-0 z-[115] flex flex-col justify-between bg-ink/[0.98] p-[var(--pad)] pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-28 md:hidden">
         <ul className="flex flex-col gap-1">
           {navItems.map((n, i) => (
             <li key={n.id}>

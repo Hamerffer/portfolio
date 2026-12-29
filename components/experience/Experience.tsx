@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { experience } from "@/data/portfolio";
-import { gsap, MOTION_OK, ScrollTrigger, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, useAfterPaint } from "@/lib/gsap";
 import SplitReveal from "@/components/animations/SplitReveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Chip from "@/components/ui/Chip";
@@ -9,7 +9,7 @@ import Chip from "@/components/ui/Chip";
 export default function Experience() {
   const root = useRef<HTMLElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const items = gsap.utils.toArray<HTMLElement>(".tl-item", root.current);

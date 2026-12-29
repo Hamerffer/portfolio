@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Code } from "lucide-react";
 import { projects, type Project } from "@/data/portfolio";
-import { gsap, MOTION_OK, ScrollTrigger, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, useAfterPaint } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import Chip from "@/components/ui/Chip";
 import TiltCard from "./TiltCard";
@@ -26,18 +26,19 @@ export default function ProjectShowcase({ onOpen }: { onOpen: (p: Project) => vo
   const prev = useRef(0);
 
   // scroll → active index + continuous values (segment fills, per-segment parallax) written straight to the DOM
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add("all", () => {
       const segs = gsap.utils.toArray<HTMLElement>(".seg-fill", outer.current);
+      const coarse = matchMedia("(pointer: coarse)").matches; // phones: skip the per-frame parallax variable
       const st = ScrollTrigger.create({
         trigger: outer.current, start: "top top", end: "bottom bottom",
         onUpdate: (self) => {
           const f = Math.min(self.progress * N, N - 0.0001);
-          const i = Math.floor(f);
+          const i = Math.max(0, Math.min(N - 1, Math.floor(f)));
           if (i !== idxRef.current) { idxRef.current = i; setIdx(i); }
           segs.forEach((s, k) => { s.style.transform = `scaleX(${Math.max(0, Math.min(1, f - k))})`; });
-          stage.current?.style.setProperty("--p", String(f - i));
+          if (!coarse) stage.current?.style.setProperty("--p", String(f - i));
         },
       });
       return () => st.kill();
@@ -58,6 +59,17 @@ export default function ProjectShowcase({ onOpen }: { onOpen: (p: Project) => vo
       return;
     }
     const next = layers[idx], old = layers[from], dirDown = idx > from;
+    if (!next || !old) { layers.forEach((l, i) => gsap.set(l, { opacity: i === Math.min(idx, N - 1) ? 1 : 0, clipPath: "none" })); return; }
+    if (matchMedia("(pointer: coarse)").matches) {
+      // compositor-only crossfade: opacity + transform, no clip-path repaint of a full-bleed image
+      gsap.set(old, { zIndex: 1, opacity: 1, clipPath: "none" });
+      gsap.set(next, { zIndex: 2, opacity: 0, clipPath: "none" });
+      gsap.to(next, { opacity: 1, duration: 0.5, ease: "power2.out", onComplete: () => { gsap.set(old, { opacity: 0 }); } });
+      gsap.fromTo(next.querySelector(".stage-img"), { scale: 1.08 }, { scale: 1, duration: 0.9, ease: "power2.out" });
+      gsap.to(counter.current, { yPercent: (-idx * 100) / N, duration: 0.6, ease: "power3.inOut" });
+      gsap.fromTo(".det-in", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.05, delay: 0.1 });
+      return;
+    }
     gsap.set(old, { zIndex: 1, opacity: 1 });
     gsap.set(next, { zIndex: 2, opacity: 1 });
     gsap.fromTo(next, { clipPath: dirDown ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut", onComplete: () => { gsap.set(old, { opacity: 0 }); } });
@@ -75,7 +87,7 @@ export default function ProjectShowcase({ onOpen }: { onOpen: (p: Project) => vo
     if (l) l.scrollTo(y, { duration: 1.4 }); else window.scrollTo({ top: y, behavior: "smooth" });
   };
 
-  const p = projects[idx];
+  const p = projects[Math.min(idx, N - 1)]; // idx can be stale for a frame (resize / hot reload); never index past the end
   return (
     <div ref={outer} className="relative" style={{ height: `${N * 90 + 100}svh` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center gap-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[4.5rem] lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
@@ -126,13 +138,13 @@ export default function ProjectShowcase({ onOpen }: { onOpen: (p: Project) => vo
                       <Image src={q.image} alt={i === idx ? q.imageAlt : ""} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" priority={i === 0} />
                     </div>
                   </div>
-                  <div aria-hidden className="absolute inset-0 mix-blend-soft-light" style={{ background: `radial-gradient(70% 70% at 78% 18%, ${ACCENTS[i]}99, transparent 65%)` }} />
+                  <div aria-hidden className="absolute inset-0 mix-blend-soft-light max-lg:hidden" style={{ background: `radial-gradient(70% 70% at 78% 18%, ${ACCENTS[i]}99, transparent 65%)` }} />
                 </div>
               ))}
               {/* HUD */}
               <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
-                <span className="label absolute left-5 top-5 rounded-full bg-ink/70 px-3 py-1.5 !text-cream backdrop-blur">{pad(idx)} / {p.year}</span>
-                <span className="label absolute right-5 top-5 hidden rounded-full sm:block bg-ink/70 px-3 py-1.5 !text-cream backdrop-blur">{p.role}</span>
+                <span className="label absolute left-5 top-5 rounded-full bg-ink/80 px-3 py-1.5 !text-cream">{pad(idx)} / {p.year}</span>
+                <span className="label absolute right-5 top-5 hidden rounded-full sm:block bg-ink/80 px-3 py-1.5 !text-cream">{p.role}</span>
                 <span className="absolute bottom-4 right-4 grid h-11 w-11 place-items-center lg:bottom-5 lg:right-5 lg:h-14 lg:w-14 rounded-full bg-accent text-ink transition-transform duration-500 group-hover/stage:scale-110 group-hover/stage:rotate-45"><ArrowUpRight size={22} /></span>
                 <div className="absolute inset-x-4 bottom-4 mr-16 flex gap-2 lg:inset-x-5 lg:bottom-5 lg:mr-20">
                   {projects.map((_, k) => <span key={k} className="h-1 flex-1 overflow-hidden rounded-full bg-white/25"><span className="seg-fill block h-full origin-left scale-x-0 bg-white" /></span>)}

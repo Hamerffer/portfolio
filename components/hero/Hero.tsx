@@ -61,7 +61,9 @@ export default function Hero() {
             </h1>
 
             <div ref={portrait} className="pointer-events-none relative z-10 mx-auto mt-[9rem] aspect-[900/1100] h-[340px] sm:h-[420px] lg:absolute lg:bottom-0 lg:left-[61%] lg:mt-0 lg:h-[90%] lg:-translate-x-1/2">
-              <Image src={profile.heroImage} alt={profile.heroAlt} fill priority sizes="(min-width:1024px) 40vw, 80vw" className="object-contain object-bottom" />
+              {/* touch devices get the static raster: an always-animating SVG repaints every frame and janks on phones */}
+              <Image src={profile.heroImageStatic} alt={profile.heroAlt} fill priority sizes="80vw" className="object-contain object-bottom lg:hidden" />
+              <Image src={profile.heroImage} alt="" aria-hidden fill sizes="40vw" loading="lazy" unoptimized className="hidden object-contain object-bottom lg:block" />
             </div>
 
             <div className="relative z-20 mt-auto max-w-sm max-lg:mt-6">

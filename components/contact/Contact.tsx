@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { contact, profile, socials } from "@/data/portfolio";
-import { gsap, MOTION_OK, useIsoLayoutEffect } from "@/lib/gsap";
+import { gsap, MOTION_OK, useAfterPaint } from "@/lib/gsap";
 import SplitReveal from "@/components/animations/SplitReveal";
 import MagneticButton from "@/components/ui/MagneticButton";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -11,7 +11,7 @@ import { scrollToId } from "@/lib/lenis";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
-  useIsoLayoutEffect(() => {
+  useAfterPaint(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       gsap.from(gsap.utils.selector(root)("[data-up]"), { opacity: 0, y: 40, duration: 1.2, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: root.current, start: "top 45%", once: true } });
